@@ -2599,7 +2599,6 @@ const DUGNoticeTone = (() => {
       <button class="private-tab" id="tabProducts" onclick="Private.tab('products')">Productos</button>
       <button class="private-tab" id="tabBanners" onclick="Private.tab('banners')">Banners</button>
       <button class="private-tab" id="tabDiscounts" onclick="Private.tab('discounts')">Descuentos</button>
-      <button class="private-tab" id="tabRanks" onclick="Private.tab('ranks')">Rangos</button>
       <button class="private-tab" id="tabRewards" onclick="Private.tab('rewards')">Tarjetas</button>
       <button class="private-tab" id="tabVisits" onclick="Private.tab('visits')">Visitas</button>
       <button class="private-tab" id="tabCategories" onclick="Private.tab('categories')">Categorías</button>
@@ -2613,7 +2612,6 @@ const DUGNoticeTone = (() => {
       <div id="privateProducts" class="hidden"></div>
       <div id="privateBanners" class="hidden"></div>
       <div id="privateDiscounts" class="hidden"></div>
-      <div id="privateRanks" class="hidden"></div>
       <div id="privateRewards" class="hidden"></div>
       <div id="privateVisits" class="hidden"></div>
       <div id="privateCategories" class="hidden"></div>
@@ -3347,7 +3345,6 @@ const App = {
         state.discounts = snap.exists && Array.isArray(snap.data().items) ? Discounts.clean(snap.data().items) : [];
         if(state.appliedDiscount && state.appliedDiscount.source !== "reward" && !Discounts.find(state.appliedDiscount.code)) state.appliedDiscount = null;
         if(document.querySelector(".screen.active")?.id === "screen-rewards") Loyalty.render();
-        if(state.isPrivate && state.privateTab === "ranks") AdminRanks.renderDiscounts();
         refresh();
       }, e=>console.warn("Descuentos en vivo no disponibles:", e))
     );
@@ -3408,7 +3405,6 @@ const App = {
     state.adminOrdersUnsub = null;
     state.adminOrdersLive = false;
     state.liveStarted = false;
-    AdminRanks.reset();
     DUGNoticeTone.reset();
   },
   refreshViews(){
@@ -4145,13 +4141,12 @@ const Discounts = {
     }catch(e){ state.discounts = []; }
   },
   async save(items){
-    const discounts = this.clean(items);
+    state.discounts = this.clean(items);
     await db.collection("settings").doc("discounts").set({
-      items: discounts,
+      items: state.discounts,
       updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
       updatedAtMs: Date.now()
     }, {merge:true});
-    state.discounts = discounts;
   },
   find(code){
     const c = String(code || "").trim().toUpperCase();
@@ -5266,14 +5261,12 @@ const Loyalty = {
     {name:"Plata", color:"silver", benefit:"Promociones generales y ofertas seleccionadas para Plata."},
     {name:"Oro", color:"gold", benefit:"Todas las anteriores y promociones especiales exclusivas para Oro."}
   ],
-  progressFor(uid, list){
-    const orders = uid ? Orders.mergeLists((list || []).filter(order =>
+  progress(){
+    const uid = state.user?.uid;
+    const orders = uid ? Orders.mergeLists((state.myOrders || []).filter(order =>
       order.userId === uid && !order.localOnly)) : [];
     const total = orders.filter(order => order.status === "entregado").length;
     return {total, rankIndex:Math.min(Math.floor(total / this.stampsPerRank), this.ranks.length - 1)};
-  },
-  progress(){
-    return this.progressFor(state.user?.uid, state.myOrders);
   },
   render(){
     const card = $("loyaltyCard");
@@ -5550,7 +5543,6 @@ const Private = {
     this.render();
     if(t === "orders") this.loadOrders().then(()=>this.orders()).catch(()=>{});
     if(t === "rewards") RewardCards.load().then(()=>this.rewards()).catch(()=>{});
-    if(t === "ranks") AdminRanks.load();
   },
   async loadOrders(){
     await DeletedOrders.load();
@@ -5589,7 +5581,7 @@ const Private = {
     state.orders = Orders.mergeLists(found);
   },
   render(){
-    ["Dash","Orders","Products","Banners","Discounts","Ranks","Rewards","Visits","Categories","Editor","Tools"].forEach(x=>{
+    ["Dash","Orders","Products","Banners","Discounts","Rewards","Visits","Categories","Editor","Tools"].forEach(x=>{
       const el = $("private" + x);
       if(el) el.classList.toggle("hidden", state.privateTab !== x.toLowerCase());
       const tab = $("tab" + x);
@@ -5604,7 +5596,6 @@ const Private = {
     if(state.privateTab==="products") this.products();
     if(state.privateTab==="banners") this.banners();
     if(state.privateTab==="discounts") this.discounts();
-    if(state.privateTab==="ranks") AdminRanks.render();
     if(state.privateTab==="rewards") this.rewards();
     if(state.privateTab==="visits") this.visits();
     if(state.privateTab==="categories") this.categories();
@@ -6438,15 +6429,12 @@ const Private = {
       minRank:$("dMinRank").value,
       showInCards:$("dShowInCards").checked,
       note:$("dNote").value.trim(),
-      active:state.discounts.find(item=>item.id===id)?.active !== false
+      active:true
     };
-    if(!d.code || !Number.isFinite(d.value) || d.value <= 0 || !Number.isFinite(d.min) || d.min < 0) return U.toast("Escribe un código, un valor positivo y un mínimo de compra válido.");
-    if(d.type === "percent" && d.value > 100) return U.toast("El porcentaje no puede superar 100%.");
-    if(state.discounts.some(x=>x.id!==id && x.code===d.code)) return U.toast("Ya existe ese código. Edita el descuento existente o usa otro código.");
+    if(!d.code || d.value <= 0) return U.toast("Falta código o valor válido.");
     const list = state.discounts.filter(x=>x.id!==id && x.code!==d.code);
     list.push(d);
-    try{ await Discounts.save(list); }
-    catch(e){ console.error(e); return U.toast("No se pudo guardar el descuento. Revisa tu acceso de administrador e intenta de nuevo."); }
+    await Discounts.save(list);
     U.toast("Código guardado.");
     this.discounts();
   },
@@ -7009,6 +6997,5 @@ const Private = {
 
 document.addEventListener("DOMContentLoaded", () => { ProductCarousel.start(); App.init(); });
 </script>
-<script src="admin-ranks.js"></script>
 </body>
 </html>
