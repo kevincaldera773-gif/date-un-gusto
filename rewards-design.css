@@ -1,0 +1,142 @@
+/* Beneficios: membresía mate y cupones. Los estilos quedan dentro de esta pantalla. */
+#screen-rewards .benefits-page{max-width:1240px;margin:auto;padding-top:26px}
+#screen-rewards .benefits-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:24px}
+#screen-rewards .benefits-heading .eyebrow{font-size:9px;letter-spacing:.2em;margin-bottom:8px}
+#screen-rewards .benefits-heading .page-title{font-size:clamp(34px,5vw,48px);line-height:1.08;letter-spacing:0}
+#screen-rewards .benefits-heading-mark{display:grid;place-items:center;flex:0 0 44px;height:44px;border:1px solid #ead8c8;border-radius:50%;color:#967b68;font-family:var(--display);font-size:19px;transform:rotate(-9deg)}
+#screen-rewards .benefits-layout{display:grid;gap:30px;align-items:start}
+#screen-rewards .benefits-membership,#screen-rewards .benefits-collection{min-width:0}
+#screen-rewards .membership-card{
+  --member-bg:#e9d3bf;--member-ink:#513329;--member-accent:#875038;--member-line:rgba(81,51,41,.16);
+  position:relative;isolation:isolate;overflow:hidden;margin:0;padding:22px;border:1px solid var(--member-line);border-radius:26px;
+  color:var(--member-ink);background:var(--member-bg);box-shadow:0 14px 34px rgba(71,43,25,.1)
+}
+#screen-rewards .membership-card:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 4px,rgba(255,255,255,.065) 4px 5px)}
+#screen-rewards .membership-card:after{content:"DG";position:absolute;right:-6px;top:54px;z-index:-1;font-family:var(--display);font-size:160px;line-height:1;color:var(--member-ink);opacity:.035;transform:rotate(-10deg);pointer-events:none}
+#screen-rewards .membership-card.loyalty-silver{--member-bg:#e1e6eb;--member-ink:#334450;--member-accent:#526d80;--member-line:rgba(51,68,80,.16)}
+#screen-rewards .membership-card.loyalty-gold{--member-bg:#ebdda9;--member-ink:#514223;--member-accent:#887030;--member-line:rgba(81,66,35,.18)}
+#screen-rewards .membership-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#screen-rewards .membership-brand{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:900;letter-spacing:.08em}
+#screen-rewards .membership-brand small{display:block;font-size:7px;font-weight:700;letter-spacing:.16em;margin-top:4px}
+#screen-rewards .membership-brand-icon{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--member-line);border-radius:50%;flex:0 0 auto}
+#screen-rewards .membership-brand-icon svg{width:30px;height:30px;transform:rotate(-15deg)}
+#screen-rewards .membership-card .loyalty-rank{padding:7px 12px;border:1px solid var(--member-line);background:rgba(255,255,255,.3);color:var(--member-ink);font-size:10px;letter-spacing:.04em;font-weight:900;white-space:nowrap}
+#screen-rewards .membership-name{margin:26px 0 24px}
+#screen-rewards .membership-name>span{font-size:11px;opacity:.8}
+#screen-rewards .membership-name h2{margin-top:5px;font-size:clamp(23px,5.8vw,30px);line-height:1.2;font-weight:800;letter-spacing:-.05em;overflow-wrap:anywhere}
+#screen-rewards .membership-stamp-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:10px;line-height:1.4}
+#screen-rewards .membership-stamp-heading>span{font-size:9px;white-space:nowrap}
+#screen-rewards .membership-card .loyalty-stamps{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;max-width:none;margin:13px 0 23px}
+#screen-rewards .membership-card .loyalty-stamp{border:1px dashed var(--member-accent);background:rgba(255,255,255,.13);color:var(--member-accent);opacity:.48;min-width:0;position:relative;transition:background .25s ease,color .25s ease}
+#screen-rewards .membership-card .loyalty-stamp svg{width:76%;height:76%}
+#screen-rewards .membership-card .loyalty-stamp.earned{background:var(--member-accent);border-color:var(--member-accent);color:#fffaf1;opacity:1;box-shadow:inset 0 0 0 4px var(--member-bg),inset 0 0 0 5px var(--member-accent)}
+#screen-rewards .membership-card .loyalty-stamp.earned:nth-child(3n+1) svg{transform:rotate(-10deg)}
+#screen-rewards .membership-card .loyalty-stamp.earned:nth-child(3n+2) svg{transform:rotate(9deg)}
+#screen-rewards .membership-progress-heading{display:flex;justify-content:space-between;gap:10px;font-size:9px;font-weight:800;margin-bottom:8px}
+#screen-rewards .membership-progress{height:5px;border-radius:99px;background:var(--member-line);overflow:hidden}
+#screen-rewards .membership-progress>span{display:block;height:100%;border-radius:inherit;background:var(--member-accent);transition:width .45s ease}
+#screen-rewards .membership-card .membership-progress-copy{font-size:10px;line-height:1.55;margin-top:9px;opacity:.9}
+#screen-rewards .membership-footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--member-line);padding-top:15px;margin-top:20px;font-size:8px;line-height:1.5}
+#screen-rewards .membership-footer>span:last-child{text-align:right}
+#screen-rewards .membership-levels{border:0;border-bottom:1px solid #e8d9cc;border-radius:0;background:transparent;margin:0;padding:17px 3px 18px;box-shadow:none}
+#screen-rewards .membership-levels summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;font-size:11px;font-weight:700;color:#6c5848;cursor:pointer}
+#screen-rewards .membership-levels summary::-webkit-details-marker{display:none}
+#screen-rewards .membership-levels summary>span{font-size:17px;font-weight:400;transition:transform .2s}
+#screen-rewards .membership-levels[open] summary>span{transform:rotate(45deg)}
+#screen-rewards .membership-levels ul{margin-top:16px}
+#screen-rewards .membership-levels .membership-level{display:flex;align-items:flex-start;gap:10px;padding:13px 0;border-color:#e8d9cc}
+#screen-rewards .membership-level>div{min-width:0;flex:1}
+#screen-rewards .membership-level strong{font-size:12px}
+#screen-rewards .membership-level>div>span{margin-top:4px;color:#766658;font-size:10px;line-height:1.6}
+#screen-rewards .membership-level .membership-level-dot{display:grid;place-items:center;flex:0 0 24px;height:24px;background:#eaded1;color:#8b7967;border-radius:50%;font-size:12px}
+#screen-rewards .membership-level.is-reached .membership-level-dot{background:#d6e4d4;color:#3e6340}
+#screen-rewards .membership-level .membership-level-state{display:inline-block;flex:0 0 auto;font-size:8px;color:#806c59;margin-top:4px}
+#screen-rewards .benefit-activation{padding:17px 3px;border-bottom:1px solid #e8d9cc}
+#screen-rewards .benefit-activation summary{display:flex;justify-content:space-between;align-items:center;gap:12px;list-style:none;cursor:pointer;font-size:12px;font-weight:800;color:#49372b}
+#screen-rewards .benefit-activation summary::-webkit-details-marker{display:none}
+#screen-rewards .benefit-plus{display:inline-grid;place-items:center;width:24px;height:24px;margin-right:5px;border-radius:50%;background:#f0e4d7;font-size:17px;font-weight:400}
+#screen-rewards .benefit-chevron{font-size:17px;transition:transform .2s}
+#screen-rewards .benefit-activation[open] .benefit-chevron{transform:rotate(180deg)}
+#screen-rewards .benefit-activation-body{padding:16px 0 3px}
+#screen-rewards .benefit-activation-body>label{font-size:10px;color:#6e5c4d}
+#screen-rewards .benefit-activation .discount-row{margin-top:8px;gap:8px}
+#screen-rewards .benefit-activation .discount-row input{min-width:0;background:white;border-color:#eaded2;font-size:12px}
+#screen-rewards .benefit-activation .discount-row button{flex:0 0 auto;padding:10px 15px;font-size:11px}
+#screen-rewards .benefit-activation .discount-note{font-size:10px;line-height:1.6;margin-top:9px;color:#766658}
+#screen-rewards .benefit-section{margin:0 0 27px}
+#screen-rewards .benefit-section-heading{display:flex;align-items:center;gap:18px;margin-bottom:16px}
+#screen-rewards .benefit-section-heading .eyebrow{color:#9b7f68;font-size:8px;letter-spacing:.18em;margin-bottom:5px}
+#screen-rewards .benefit-section-heading .section-title{font-size:18px;letter-spacing:-.04em;font-weight:800}
+#screen-rewards .benefit-heading-line{height:1px;background:#eadbce;flex:1}
+#screen-rewards .rank-promotions{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+#screen-rewards .benefit-coupon{
+  position:relative;display:grid;grid-template-columns:100px minmax(0,1fr);gap:0;border:1px solid #ecdfd4;border-radius:20px;
+  padding:0;background:#fffdfa;box-shadow:0 5px 18px rgba(74,43,24,.035);overflow:hidden;min-width:0
+}
+#screen-rewards .benefit-coupon-value{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;padding:20px 8px;font-family:var(--display);font-size:35px;line-height:1;letter-spacing:-.025em;background:#f5eade;color:#754e3b;position:relative;overflow-wrap:anywhere;text-align:center}
+#screen-rewards .benefit-coupon-value>strong{font:inherit;max-width:100%;overflow-wrap:anywhere}
+#screen-rewards .benefit-coupon-value>strong>span:not(.benefit-special){font-size:20px;font-family:var(--body);font-weight:800;line-height:1}
+#screen-rewards .benefit-coupon-value small{font-family:var(--body);font-size:8px;line-height:1.6;font-weight:500;letter-spacing:0;margin-top:9px}
+#screen-rewards .benefit-coupon-content{min-width:0;position:relative;padding:18px 17px;border-left:1px dashed #e4d4c6;display:flex;flex-direction:column;align-items:flex-start}
+#screen-rewards .benefit-coupon-content:before,#screen-rewards .benefit-coupon-content:after{content:"";position:absolute;left:-7px;width:12px;height:12px;background:var(--crema);border:1px solid #ecdfd4;border-radius:50%}
+#screen-rewards .benefit-coupon-content:before{top:-7px}
+#screen-rewards .benefit-coupon-content:after{bottom:-7px}
+#screen-rewards .benefit-status{display:inline-flex;align-items:center;gap:4px;color:#6f795c;font-size:8px;font-weight:700;line-height:1.5;letter-spacing:.03em}
+#screen-rewards .benefit-status:before{content:"";width:4px;height:4px;border-radius:50%;background:currentColor}
+#screen-rewards .benefit-status.applied{color:#248055}
+#screen-rewards .benefit-coupon-content h3{font-size:13px;line-height:1.45;font-weight:800;margin-top:6px;letter-spacing:-.025em;overflow-wrap:anywhere}
+#screen-rewards .benefit-coupon-content>p{color:#7f6b59;font-size:10px;line-height:1.6;margin-top:5px;overflow-wrap:anywhere}
+#screen-rewards .benefit-code{display:inline-block;max-width:100%;font-size:10px;font-weight:800;letter-spacing:.1em;color:#6c4b3b;margin-top:9px;overflow-wrap:anywhere;user-select:all}
+#screen-rewards .benefit-coupon-content .benefit-terms{font-size:8px;line-height:1.6;color:#8b7765;margin-top:5px}
+#screen-rewards .benefit-coupon.is-applied{border-color:#b5c8ad}
+#screen-rewards .benefit-coupon.is-applied .benefit-coupon-value{background:#e7eddf;color:#4b6546}
+#screen-rewards .benefit-card-details{grid-column:1/-1;min-width:0;border-top:1px solid #eee2d7;background:#fffdfa}
+#screen-rewards .benefit-card-details>summary{display:flex;align-items:center;justify-content:space-between;list-style:none;gap:12px;padding:13px 17px;color:var(--rojo-2);font-size:10px;font-weight:800;cursor:pointer}
+#screen-rewards .benefit-card-details>summary::-webkit-details-marker{display:none}
+#screen-rewards .benefit-card-details>summary>span{font-size:15px}
+#screen-rewards .benefit-card-details .reward-card-face{margin:0 10px 10px;box-shadow:none;border-radius:15px}
+#screen-rewards .benefit-card-details .reward-card-face .card-title{font-size:17px;overflow-wrap:anywhere}
+#screen-rewards .benefit-card-details .reward-card-face .card-top{flex-wrap:wrap}
+#screen-rewards .benefit-card-details .reward-card-face .card-bottom{flex-wrap:wrap;align-items:flex-start;gap:8px}
+#screen-rewards .benefit-card-details .reward-card-face .card-code{overflow-wrap:anywhere;letter-spacing:.02em;text-align:left;justify-content:flex-start}
+#screen-rewards .benefit-special{font-size:32px}
+#screen-rewards .wallet-grid.cards-rich{grid-template-columns:1fr;gap:12px}
+#screen-rewards .benefit-empty{grid-column:1/-1;border:1px dashed #e4d3c3;border-radius:20px;background:rgba(255,255,255,.36);padding:25px 20px;text-align:center;list-style:none;color:#7b6655}
+#screen-rewards .benefit-empty strong{display:block;font-size:12px;color:#6d5341;line-height:1.5}
+#screen-rewards .benefit-empty p{font-size:10px;line-height:1.7;margin-top:6px}
+#screen-rewards .benefit-empty-icon{display:grid;place-items:center;width:43px;height:43px;margin:0 auto 10px;background:#ecdfd0;color:#a28365;border-radius:50%;transform:rotate(-12deg)}
+#screen-rewards .benefit-empty-icon svg{width:33px;height:33px}
+#screen-rewards .benefit-empty-compact{padding:23px 20px}
+#screen-rewards .benefits-footer{text-align:center;font-size:10px;letter-spacing:.04em;color:#a08a76;margin:8px 0 0}
+#screen-rewards .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#screen-rewards summary:focus-visible,#screen-rewards button:focus-visible{outline:2px solid var(--rojo);outline-offset:4px}
+#screen-rewards .membership-gain .loyalty-stamp.earned{animation:membership-stamp-gain .6s ease both}
+@keyframes membership-stamp-gain{0%{transform:scale(.94)}55%{transform:scale(1.04)}100%{transform:scale(1)}}
+@media(min-width:700px){
+  #screen-rewards .benefits-page{padding-top:34px}
+  #screen-rewards .benefits-heading{margin-bottom:30px}
+  #screen-rewards .benefits-layout{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:30px}
+  #screen-rewards .membership-card{padding:26px}
+  #screen-rewards .membership-stamp-heading{font-size:11px}
+  #screen-rewards .membership-name{margin:32px 0 28px}
+}
+@media(min-width:1000px){
+  #screen-rewards .benefits-layout{grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:48px}
+  #screen-rewards .membership-card{padding:30px}
+  #screen-rewards .benefit-coupon{grid-template-columns:120px minmax(0,1fr)}
+  #screen-rewards .benefit-coupon-value{font-size:42px}
+  #screen-rewards .benefit-coupon-content{padding:21px}
+  #screen-rewards .benefit-coupon-content h3{font-size:15px}
+}
+@media(max-width:359px){
+  #screen-rewards .membership-card{padding:17px}
+  #screen-rewards .membership-brand{font-size:8px;gap:5px}
+  #screen-rewards .membership-card .loyalty-rank{padding:6px 9px}
+  #screen-rewards .membership-card .loyalty-stamps{gap:7px}
+  #screen-rewards .benefit-coupon{grid-template-columns:82px minmax(0,1fr)}
+  #screen-rewards .benefit-coupon-content{padding:15px 12px}
+  #screen-rewards .membership-level .membership-level-state{max-width:50px;text-align:right}
+}
+@media(prefers-reduced-motion:reduce){
+  #screen-rewards *,#screen-rewards *:before,#screen-rewards *:after{animation:none!important;transition:none!important}
+}

@@ -2069,6 +2069,7 @@ a{color:inherit;text-decoration:none;}
   }
 }
 </style>
+<link rel="stylesheet" href="rewards-design.css">
 
 <script>
 /* Date un Gusto · sonido original de confirmación */
@@ -2493,48 +2494,40 @@ const DUGNoticeTone = (() => {
 </section>
 
 <section id="screen-rewards" class="screen">
-  <div class="page">
-    <div class="reward-screen-hero">
-      <div class="eyebrow">Date un Gusto Rewards</div>
-      <h1 class="page-title" style="font-size:40px;color:#fff;margin-top:6px;">Tus tarjetas</h1>
-      <p>Activa tus tarjetas de descuento, guarda tus beneficios y muestra el código QR cuando lo necesites.</p>
-      <div class="reward-benefits">
-        <div class="reward-benefit"><strong>Activa</strong><span>Escribe el código o escanea el QR.</span></div>
-        <div class="reward-benefit"><strong>Guarda</strong><span>Todo queda ligado a tu cuenta.</span></div>
-        <div class="reward-benefit"><strong>Usa</strong><span>Aplica el descuento al confirmar tu pedido.</span></div>
+  <div class="page benefits-page">
+    <header class="benefits-heading">
+      <div><p class="eyebrow">Date un Gusto</p><h1 class="page-title">Tus beneficios</h1></div>
+      <span class="benefits-heading-mark" aria-hidden="true">DG</span>
+    </header>
+
+    <div class="benefits-layout">
+    <div class="benefits-membership">
+    <div id="loyaltyCard"></div>
+    <details class="benefit-activation">
+      <summary><span><span class="benefit-plus" aria-hidden="true">＋</span> Agregar una tarjeta</span><span class="benefit-chevron" aria-hidden="true">⌄</span></summary>
+      <div class="benefit-activation-body">
+        <label for="rewardCodeInputHub">Código de tu tarjeta</label>
+        <div class="discount-row">
+          <input id="rewardCodeInputHub" placeholder="Ingresa tu código" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <button class="btn-mini red" onclick="Rewards.claimFromField('rewardCodeInputHub')">Activar</button>
+        </div>
+        <div class="discount-note" id="rewardHubMsg" role="status">Tu tarjeta aparecerá en Mis tarjetas.</div>
       </div>
+    </details>
     </div>
 
-    <div id="loyaltyCard"></div>
-    <section class="reward-claim-card" aria-labelledby="rankPromotionsHeading">
-      <h2 id="rankPromotionsHeading" class="section-title">Promociones de tu rango</h2>
+    <div class="benefits-collection">
+    <section class="benefit-section" aria-labelledby="rankPromotionsHeading">
+      <div class="benefit-section-heading"><div><p class="eyebrow">Para disfrutar</p><h2 id="rankPromotionsHeading" class="section-title">Beneficios de tu nivel</h2></div><span class="benefit-heading-line" aria-hidden="true"></span></div>
       <ul id="rankPromotions" class="rank-promotions"></ul>
     </section>
 
-    <div class="reward-claim-card">
-      <div class="eyebrow">Activar tarjeta</div>
-      <h2 class="section-title" style="margin-top:6px;">Ingresa tu código</h2>
-      <p class="small muted mb10">Si recibiste una tarjeta física o digital de Date un Gusto, escribe su código para agregarla a tu cuenta.</p>
-      <div class="discount-row">
-        <input id="rewardCodeInputHub" placeholder="Código de tu tarjeta">
-        <button class="btn-mini red" onclick="Rewards.claimFromField('rewardCodeInputHub')">Activar</button>
-      </div>
-      <div class="discount-note" id="rewardHubMsg">Las tarjetas activadas aparecerán abajo con un diseño nuevo y su QR.</div>
-    </div>
-
-    <div class="reward-wallet-section">
-      <div class="reward-wallet-header">
-        <div>
-          <div class="eyebrow">Mi cartera</div>
-          <h2 class="section-title">Tarjetas activadas</h2>
-        </div>
-        <p>Úsalas cuando hagas tu pedido.</p>
-      </div>
+    <section class="benefit-section reward-wallet-section" aria-labelledby="myCardsHeading">
+      <div class="benefit-section-heading"><div><p class="eyebrow">Siempre contigo</p><h2 id="myCardsHeading" class="section-title">Mis tarjetas</h2></div><span class="benefit-heading-line" aria-hidden="true"></span></div>
       <div class="wallet-grid cards-rich" id="rewardsHubCards"></div>
-      <div class="rewards-info-strip">
-        <div class="rewards-info-item"><strong>Tip</strong><p>Si una tarjeta tiene descuento, aparecerá también como opción en tu carrito al finalizar tu pedido.</p></div>
-        <div class="rewards-info-item"><strong>QR listo</strong><p>Cada tarjeta muestra su QR para compartirla o activarla de forma más rápida.</p></div>
-      </div>
+    </section>
+    <p class="benefits-footer">Un gusto volver a verte.</p>
+    </div>
     </div>
   </div>
 </section>
@@ -2599,6 +2592,7 @@ const DUGNoticeTone = (() => {
       <button class="private-tab" id="tabProducts" onclick="Private.tab('products')">Productos</button>
       <button class="private-tab" id="tabBanners" onclick="Private.tab('banners')">Banners</button>
       <button class="private-tab" id="tabDiscounts" onclick="Private.tab('discounts')">Descuentos</button>
+      <button class="private-tab" id="tabRanks" onclick="Private.tab('ranks')">Rangos</button>
       <button class="private-tab" id="tabRewards" onclick="Private.tab('rewards')">Tarjetas</button>
       <button class="private-tab" id="tabVisits" onclick="Private.tab('visits')">Visitas</button>
       <button class="private-tab" id="tabCategories" onclick="Private.tab('categories')">Categorías</button>
@@ -2612,6 +2606,7 @@ const DUGNoticeTone = (() => {
       <div id="privateProducts" class="hidden"></div>
       <div id="privateBanners" class="hidden"></div>
       <div id="privateDiscounts" class="hidden"></div>
+      <div id="privateRanks" class="hidden"></div>
       <div id="privateRewards" class="hidden"></div>
       <div id="privateVisits" class="hidden"></div>
       <div id="privateCategories" class="hidden"></div>
@@ -3345,6 +3340,7 @@ const App = {
         state.discounts = snap.exists && Array.isArray(snap.data().items) ? Discounts.clean(snap.data().items) : [];
         if(state.appliedDiscount && state.appliedDiscount.source !== "reward" && !Discounts.find(state.appliedDiscount.code)) state.appliedDiscount = null;
         if(document.querySelector(".screen.active")?.id === "screen-rewards") Loyalty.render();
+        if(state.isPrivate && state.privateTab === "ranks") AdminRanks.renderDiscounts();
         refresh();
       }, e=>console.warn("Descuentos en vivo no disponibles:", e))
     );
@@ -3405,6 +3401,7 @@ const App = {
     state.adminOrdersUnsub = null;
     state.adminOrdersLive = false;
     state.liveStarted = false;
+    AdminRanks.reset();
     DUGNoticeTone.reset();
   },
   refreshViews(){
@@ -3730,9 +3727,18 @@ const Rewards = {
     const targets = [$("rewardsHubCards")].filter(Boolean);
     targets.forEach(wallet=>{
       wallet.innerHTML = cards.length
-        ? cards.map(c=>RewardCards.face(c,true)).join("")
-        : `<div class="rewards-empty-state"><strong>Aún no tienes tarjetas activadas</strong><span>Escribe tu código de tarjeta y agrégala a tu cuenta para verla aquí.</span></div>`;
+        ? cards.map(c=>this.walletCard(c)).join("")
+        : `<div class="benefit-empty"><span class="benefit-empty-icon" aria-hidden="true">${Loyalty.stampIcon()}</span><strong>Un espacio para tus próximos gustos</strong><p>Tus tarjetas aparecerán aquí cuando las actives.</p></div>`;
     });
+  },
+  walletCard(card){
+    const value = Number(card.discountValue || 0);
+    const applied = state.appliedDiscount?.source === "reward" && state.appliedDiscount.code === card.code;
+    return `<article class="benefit-coupon wallet-coupon ${applied ? "is-applied" : ""}">
+      <div class="benefit-coupon-value"><strong>${value > 0 ? (card.discountType === "fixed" ? U.money(value) : value + '<span>%</span>') : '<span class="benefit-special">DG</span>'}</strong><small>${value > 0 ? "de descuento" : "beneficio especial"}</small></div>
+      <div class="benefit-coupon-content"><span class="benefit-status ${applied ? "applied" : ""}">${applied ? "Aplicada" : "Disponible"}</span><h3>${U.esc(card.title)}</h3><p>${U.esc(card.reward || card.description || "Un gusto para tu próximo pedido.")}</p>${card.min > 0 ? '<p class="benefit-terms">Compra mínima ' + U.money(card.min) + '</p>' : ""}<span class="benefit-code">${U.esc(card.code)}</span></div>
+      <details class="benefit-card-details"><summary>Ver tarjeta y QR <span aria-hidden="true">↗</span></summary>${RewardCards.face(card,true)}</details>
+    </article>`;
   },
   async claimFromField(fieldId){
     const input = $(fieldId);
@@ -4141,12 +4147,13 @@ const Discounts = {
     }catch(e){ state.discounts = []; }
   },
   async save(items){
-    state.discounts = this.clean(items);
+    const discounts = this.clean(items);
     await db.collection("settings").doc("discounts").set({
-      items: state.discounts,
+      items: discounts,
       updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
       updatedAtMs: Date.now()
     }, {merge:true});
+    state.discounts = discounts;
   },
   find(code){
     const c = String(code || "").trim().toUpperCase();
@@ -5261,12 +5268,17 @@ const Loyalty = {
     {name:"Plata", color:"silver", benefit:"Promociones generales y ofertas seleccionadas para Plata."},
     {name:"Oro", color:"gold", benefit:"Todas las anteriores y promociones especiales exclusivas para Oro."}
   ],
-  progress(){
-    const uid = state.user?.uid;
-    const orders = uid ? Orders.mergeLists((state.myOrders || []).filter(order =>
+  progressFor(uid, list){
+    const orders = uid ? Orders.mergeLists((list || []).filter(order =>
       order.userId === uid && !order.localOnly)) : [];
     const total = orders.filter(order => order.status === "entregado").length;
     return {total, rankIndex:Math.min(Math.floor(total / this.stampsPerRank), this.ranks.length - 1)};
+  },
+  progress(){
+    return this.progressFor(state.user?.uid, state.myOrders);
+  },
+  stampIcon(){
+    return '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false"><path d="M8 24c0-8 6-14 16-14s16 6 16 14c0 9-7 15-16 15S8 33 8 24Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.7"/><path d="m14 21 5-6 5 4 5-4 6 7M14 28l5 4 5-4 6 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="m18 24 3 1m8-2 3 1m-8 10 1 1" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>';
   },
   render(){
     const card = $("loyaltyCard");
@@ -5276,25 +5288,30 @@ const Loyalty = {
     const rank = this.ranks[rankIndex];
     const next = this.ranks[rankIndex + 1];
     const promotions = state.discounts.filter(discount=>discount.showInCards && discount.active !== false && Discounts.eligible(discount, rankIndex));
-    $("rankPromotions").innerHTML = promotions.length ? promotions.map(discount=>
-      "<li><strong>" + U.esc(Discounts.label(discount)) + "</strong> · " + Discounts.rankName(discount) +
-      (discount.min > 0 ? " · Compra mínima " + U.money(discount.min) : "") + "</li>").join("")
-      : "<li>Por ahora no hay promociones disponibles para tu rango.</li>";
+    $("rankPromotions").innerHTML = promotions.length ? promotions.map(discount=>{
+      const applied = state.appliedDiscount?.source !== "reward" && state.appliedDiscount?.code === discount.code;
+      return `<li class="benefit-coupon ${applied ? "is-applied" : ""}"><div class="benefit-coupon-value"><strong>${discount.type === "fixed" ? U.money(discount.value) : discount.value + '<span>%</span>'}</strong><small>de descuento</small></div><div class="benefit-coupon-content"><span class="benefit-status ${applied ? "applied" : ""}">${applied ? "Aplicado" : "Disponible"}</span><h3>Un gusto de tu nivel</h3><span class="benefit-code">${U.esc(discount.code)}</span><p class="benefit-terms">${discount.min > 0 ? "Compra mínima " + U.money(discount.min) : "Sin compra mínima"}</p></div></li>`;
+    }).join("") : '<li class="benefit-empty benefit-empty-compact"><strong>Lo bueno está por venir</strong><p>Aquí aparecerán los beneficios disponibles para tu nivel.</p></li>';
     const stamps = Math.min(this.stampsPerRank, total - rankIndex * this.stampsPerRank);
     const progress = next ? "Te faltan " + (this.stampsPerRank - stamps) + " para llegar a " + next.name + "."
       : stamps === this.stampsPerRank ? "¡Completaste la tarjeta Oro!" : "Ya estás en el rango máximo. Completa tu tarjeta Oro.";
     const cells = Array.from({length:this.stampsPerRank}, (_, index) =>
-      '<li class="loyalty-stamp' + (index < stamps ? ' earned' : '') + '">' + (index < stamps ? "✓" : index + 1) + "</li>").join("");
+      '<li class="loyalty-stamp' + (index < stamps ? ' earned' : '') + '">' + this.stampIcon() + '</li>').join("");
     const benefits = this.ranks.map((level,index) =>
-      '<li><strong>' + level.name + "</strong><span>" + (index * this.stampsPerRank) +
-      " pedidos entregados · " + level.benefit + "</span></li>").join("");
-    card.innerHTML = '<section class="loyalty-card loyalty-' + rank.color + '" aria-labelledby="loyaltyHeading">' +
-      '<div class="loyalty-heading"><div><div class="eyebrow">Tarjeta digital</div>' +
-      '<h2 id="loyaltyHeading">Cliente frecuente</h2></div><strong class="loyalty-rank">' + rank.name + "</strong></div>" +
-      '<p>Gana un sello por cada pedido entregado.</p><ol class="loyalty-stamps" aria-hidden="true">' + cells + "</ol>" +
-      '<p><strong>' + stamps + " de " + this.stampsPerRank + " sellos</strong> · " + progress + "</p>" +
-      '<p class="loyalty-total">Pedidos entregados: ' + total + "</p></section>" +
-      '<details class="loyalty-benefits"><summary>Rangos y beneficios</summary><ul>' + benefits + "</ul></details>";
+      `<li class="membership-level ${index <= rankIndex ? "is-reached" : ""}"><span class="membership-level-dot" aria-hidden="true">${index <= rankIndex ? "✓" : "·"}</span><div><strong>${level.name}</strong><span>${index * this.stampsPerRank} pedidos entregados · ${level.benefit}</span></div><span class="membership-level-state">${index === rankIndex ? "Tu nivel" : index < rankIndex ? "Completado" : "Por descubrir"}</span></li>`).join("");
+    const earned = this.lastUser === state.user.uid && Number.isFinite(this.lastTotal) && total > this.lastTotal;
+    this.lastUser = state.user.uid;
+    this.lastTotal = total;
+    const name = state.profile?.name || state.user.displayName || "Cliente Date un Gusto";
+    card.innerHTML = `<section class="loyalty-card membership-card loyalty-${rank.color} ${earned ? "membership-gain" : ""}" aria-labelledby="loyaltyHeading">
+      <div class="membership-top"><div class="membership-brand"><span class="membership-brand-icon" aria-hidden="true">${this.stampIcon()}</span><span>DATE UN GUSTO<small>CLIENTE FRECUENTE</small></span></div><span class="loyalty-rank">${rank.name}</span></div>
+      <div class="membership-name"><span>Un gusto tenerte aquí,</span><h2 id="loyaltyHeading">${U.esc(name)}</h2></div>
+      <div class="membership-stamp-heading"><strong>Tu colección de gustos</strong><span>${stamps}<span aria-hidden="true"> / </span><span class="sr-only"> de </span>${this.stampsPerRank} sellos</span></div>
+      <ol class="loyalty-stamps" aria-hidden="true">${cells}</ol>
+      <div class="membership-progress-heading"><span>${rank.name}</span><span>${next ? "Siguiente: " + next.name : "Nivel máximo"}</span></div>
+      <div class="membership-progress" role="progressbar" aria-label="Sellos en nivel ${rank.name}" aria-valuemin="0" aria-valuemax="${this.stampsPerRank}" aria-valuenow="${stamps}"><span style="width:${stamps / this.stampsPerRank * 100}%"></span></div>
+      <p class="membership-progress-copy">${progress}</p><div class="membership-footer"><span>Hecha para tus antojos.</span><span>${total} pedidos entregados</span></div>
+    </section><details class="loyalty-benefits membership-levels"><summary>Explora tus niveles <span aria-hidden="true">＋</span></summary><ul>${benefits}</ul></details>`;
   }
 };
 
@@ -5543,6 +5560,7 @@ const Private = {
     this.render();
     if(t === "orders") this.loadOrders().then(()=>this.orders()).catch(()=>{});
     if(t === "rewards") RewardCards.load().then(()=>this.rewards()).catch(()=>{});
+    if(t === "ranks") AdminRanks.load();
   },
   async loadOrders(){
     await DeletedOrders.load();
@@ -5581,7 +5599,7 @@ const Private = {
     state.orders = Orders.mergeLists(found);
   },
   render(){
-    ["Dash","Orders","Products","Banners","Discounts","Rewards","Visits","Categories","Editor","Tools"].forEach(x=>{
+    ["Dash","Orders","Products","Banners","Discounts","Ranks","Rewards","Visits","Categories","Editor","Tools"].forEach(x=>{
       const el = $("private" + x);
       if(el) el.classList.toggle("hidden", state.privateTab !== x.toLowerCase());
       const tab = $("tab" + x);
@@ -5596,6 +5614,7 @@ const Private = {
     if(state.privateTab==="products") this.products();
     if(state.privateTab==="banners") this.banners();
     if(state.privateTab==="discounts") this.discounts();
+    if(state.privateTab==="ranks") AdminRanks.render();
     if(state.privateTab==="rewards") this.rewards();
     if(state.privateTab==="visits") this.visits();
     if(state.privateTab==="categories") this.categories();
@@ -6429,12 +6448,15 @@ const Private = {
       minRank:$("dMinRank").value,
       showInCards:$("dShowInCards").checked,
       note:$("dNote").value.trim(),
-      active:true
+      active:state.discounts.find(item=>item.id===id)?.active !== false
     };
-    if(!d.code || d.value <= 0) return U.toast("Falta código o valor válido.");
+    if(!d.code || !Number.isFinite(d.value) || d.value <= 0 || !Number.isFinite(d.min) || d.min < 0) return U.toast("Escribe un código, un valor positivo y un mínimo de compra válido.");
+    if(d.type === "percent" && d.value > 100) return U.toast("El porcentaje no puede superar 100%.");
+    if(state.discounts.some(x=>x.id!==id && x.code===d.code)) return U.toast("Ya existe ese código. Edita el descuento existente o usa otro código.");
     const list = state.discounts.filter(x=>x.id!==id && x.code!==d.code);
     list.push(d);
-    await Discounts.save(list);
+    try{ await Discounts.save(list); }
+    catch(e){ console.error(e); return U.toast("No se pudo guardar el descuento. Revisa tu acceso de administrador e intenta de nuevo."); }
     U.toast("Código guardado.");
     this.discounts();
   },
@@ -6997,5 +7019,6 @@ const Private = {
 
 document.addEventListener("DOMContentLoaded", () => { ProductCarousel.start(); App.init(); });
 </script>
+<script src="admin-ranks.js"></script>
 </body>
 </html>
